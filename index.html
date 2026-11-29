@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#ffb6cc">
 <title>Попаграм — Ане с днём рождения!</title>
 <style>
-@import url("https://rsms.me/inter/inter.css");
+@import url("https://rsms.me/inter/inter.css");`r`n@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
 :root{color-scheme:light;--ink:#352533;--pink:#ffe0eb;--paper:#fffafc}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;background:#19131b}
 .feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}
 .post{height:100dvh;min-height:100dvh;position:relative;display:grid;place-items:center;scroll-snap-align:start;overflow:hidden;padding:66px 22px 54px;isolation:isolate;background:var(--bg)}
 .post::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff18,transparent 40%,#00000014);z-index:-1}
-.brand{position:absolute;top:calc(18px + env(safe-area-inset-top));left:22px;font-size:17px;font-weight:800;letter-spacing:-.06em;color:#fff;text-shadow:0 1px 12px #0003}.count{position:absolute;right:22px;top:calc(22px + env(safe-area-inset-top));font-size:12px;color:#fff;text-shadow:0 1px 10px #0005}
+.brand{position:absolute;top:calc(16px + env(safe-area-inset-top));left:22px;font-family:Pacifico,cursive;font-size:24px;font-weight:400;letter-spacing:0;color:#fff;text-shadow:0 1px 12px #0003}.count{position:absolute;right:22px;top:calc(22px + env(safe-area-inset-top));font-size:12px;color:#fff;text-shadow:0 1px 10px #0005}
 .post-inner{width:min(100%,430px);display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,26px);transform:translateY(-2vh)}
 .photo-frame{width:min(78vw,42dvh,390px);aspect-ratio:1;background:#fff;padding:8px;border-radius:24px;box-shadow:0 18px 55px #301b3633;transform:rotate(var(--tilt));flex:none}.photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px}
 .caption{width:100%;border-radius:22px;background:#fffaf2f2;padding:20px 22px 22px;text-align:left;box-shadow:0 10px 35px #301b3621}.caption-label{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#aa617d}.caption p{margin:9px 0 0;font-size:clamp(18px,5vw,25px);font-weight:680;line-height:1.28;letter-spacing:-.035em;text-wrap:pretty}
@@ -55,6 +55,6 @@ const posts=[
 ['cat-29.jpg','Желаю весь год жить с настроем: лапки вверх, заботы вниз, а счастье — рядом']
 ];
 const colors=['linear-gradient(150deg,#f495b5,#bd6594)','linear-gradient(150deg,#8cbac8,#5b7da0)','linear-gradient(150deg,#f0ae72,#c96a5b)','linear-gradient(150deg,#b1a1df,#7866ad)','linear-gradient(150deg,#e7aab4,#ae718b)','linear-gradient(150deg,#9dc6a4,#5f927d)','linear-gradient(150deg,#edc276,#cb8759)','linear-gradient(150deg,#b98bc4,#805990)'];
-document.querySelector('#feed').innerHTML=posts.map((p,i)=>`<article class="post" style="--bg:${colors[(i*3+Math.floor(i/4))%colors.length]};--tilt:${i%2?'1.2deg':'-1.2deg'}"><div class="brand">🐾 Попаграм</div><div class="count">${String(i+1).padStart(2,'0')} / ${posts.length}</div><div class="post-inner"><div class="photo-frame"><img class="photo" src="images/${p[0]}" alt="Котик для Ани" ${i>1?'loading="lazy"':''}></div><section class="caption"><p>${p[1]}</p></section></div>${i<3?'<div class="swipe">СВАЙП ВВЕРХ · ЕЩЁ ПОЖЕЛАНИЕ</div>':''}</article>`).join('');
+document.querySelector('#feed').innerHTML=posts.map((p,i)=>`<article class="post" style="--bg:${colors[(i*3+Math.floor(i/4))%colors.length]};--tilt:${i%2?'1.2deg':'-1.2deg'}"><div class="brand">Попаграм</div><div class="count">${String(i+1).padStart(2,'0')} / ${posts.length}</div><div class="post-inner"><div class="photo-frame"><img class="photo" src="images/${p[0]}" alt="Котик для Ани" ${i>1?'loading="lazy"':''}></div><section class="caption"><p>${p[1]}</p></section></div>${i<3?'<div class="swipe">СВАЙП ВВЕРХ · ЕЩЁ ПОЖЕЛАНИЕ</div>':''}</article>`).join('');
 </script></body></html>
 
