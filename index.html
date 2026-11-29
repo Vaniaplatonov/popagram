@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb6cc">
+<title>Попаграм — Ане с днём рождения!</title>
+<style>
+@import url("https://rsms.me/inter/inter.css");
+:root{color-scheme:light;--ink:#352533;--pink:#ffe0eb;--paper:#fffafc}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;background:#19131b}
+.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}
+.post{height:100dvh;min-height:100dvh;position:relative;display:grid;place-items:center;scroll-snap-align:start;overflow:hidden;padding:66px 22px 54px;isolation:isolate;background:var(--bg)}
+.post::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff18,transparent 40%,#00000014);z-index:-1}
+.brand{position:absolute;top:calc(18px + env(safe-area-inset-top));left:22px;font-size:17px;font-weight:800;letter-spacing:-.06em;color:#fff;text-shadow:0 1px 12px #0003}.count{position:absolute;right:22px;top:calc(22px + env(safe-area-inset-top));font-size:12px;color:#fff;text-shadow:0 1px 10px #0005}
+.post-inner{width:min(100%,430px);display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,26px);transform:translateY(-2vh)}
+.photo-frame{width:min(78vw,42dvh,390px);aspect-ratio:1;background:#fff;padding:8px;border-radius:24px;box-shadow:0 18px 55px #301b3633;transform:rotate(var(--tilt));flex:none}.photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px}
+.caption{width:100%;border-radius:22px;background:#fffaf2f2;padding:20px 22px 22px;text-align:left;box-shadow:0 10px 35px #301b3621}.caption-label{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#aa617d}.caption p{margin:9px 0 0;font-size:clamp(18px,5vw,25px);font-weight:680;line-height:1.28;letter-spacing:-.035em;text-wrap:pretty}
+.intro{background:radial-gradient(ellipse at 50% 42%,#fff7fa 0%,#fcecf2 48%,#f5e8f1 100%)}.intro::before{content:none}.intro::after{content:"Свайп вверх";position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;font-weight:600;letter-spacing:.04em;color:#806d78}.intro-text{width:min(100%,700px);padding:24px 10px;font-size:clamp(30px,6.3vw,62px);font-weight:650;line-height:1.12;letter-spacing:-.055em;text-align:center;text-wrap:balance;color:#28232b;text-shadow:0 1px 0 #ffffffa0}
+.swipe{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:700;color:#fff;text-shadow:0 1px 10px #0005;animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}
+@media(min-width:700px){.post-inner{width:min(100%,430px)}.photo-frame{width:min(350px,39dvh)}.caption p{font-size:22px}}
+</style>
+</head>
+<body><main class="feed" id="feed" aria-label="Попаграм: поздравления Ане"></main>
+<script>
+const posts=[
+['cat-01.jpg','Пусть у тебя всегда будет место, где можно выдохнуть, распушиться и быть абсолютно собой'],
+['cat-02.jpg','Желаю, чтобы мечты сбывались так легко, будто мир сам подставляет тебе мягкие лапки'],
+['cat-03.jpg','Пусть удача приходит без звонка, но всегда с чем-нибудь вкусненьким'],
+['cat-04.jpg','Желаю расписания мечты: великие планы — после завтрака, подвиги — после отдыха'],
+['cat-05.jpg','Пусть твоя харизма включает режим «лазерная указка»: все взгляды следуют за тобой'],
+['cat-06.jpg','Желаю побольше солнечных окон, людей-тёплых пледов и подарков без повода'],
+['cat-07.jpg','Пусть в любой компании тебе достаётся лучшее место — и никто не спорит, что оно твоё'],
+['cat-08.jpg','Желаю, чтобы счастье ходило хвостиком, а тревоги заблудились по дороге к твоему дому'],
+['cat-09.jpg','Пусть все планы сбываются быстрее, чем кот материализуется на звук открытой пачки'],
+['cat-10.jpg','Желаю рядом людей, которые делятся последним кусочком и смеются над твоими лучшими историями'],
+['cat-11.jpg','Пусть удача ловится с первого прыжка, а комплименты сами запрыгивают в личные сообщения'],
+['cat-12.jpg','Желаю настроения на солнечной стороне жизни — даже если за окном обычный вторник'],
+['cat-14.jpg','Пусть понедельники будут короткими, выходные — длинными, а обнимашки — безлимитными'],
+['cat-15.jpg','Желаю, чтобы каждый день открывался как коробка: внутри уют, сюрприз и что-то очень твоё'],
+['cat-16.jpg','Пусть мечты видят, как ты идёшь к ним, и сами делают шаг навстречу'],
+['cat-17.jpg','Желаю любви с эффектом батареи: греет надёжно, долго и без лишних настроек'],
+['cat-18.jpg','Пусть радости будет столько, что для неё понадобится отдельная комната и табличка «не беспокоить»'],
+['cat-19.jpg','Желаю неприятностям включить режим «обойти стороной», а удаче — «остаться навсегда»'],
+['cat-20.jpg','Пусть у тебя всегда будет право на свой диван, свои правила и ещё один кусочек торта'],
+['cat-21.jpg','Желаю побед погромче, забот потише и счастья размером с очень большую миску'],
+['cat-22.jpg','Пусть в твоей жизни будет больше магии: открылась коробка — а там подарок'],
+['cat-23.jpg','Желаю людей, рядом с которыми можно быть собой и сладко мурлыкать'],
+['cat-24.jpg','Пусть каждый год добавляет не цифры, а приключения, друзей и поводы для торта'],
+['cat-25.jpg','Желаю всегда попадать лапкой в нужную дверь и находить там настоящее счастье'],
+['cat-26.jpg','Пусть ты будешь любимой, свободной и чуточку непредсказуемой'],
+['cat-27.jpg','Желаю, чтобы дома ждал уют, в телефоне — добрые сообщения, а впереди было только классное'],
+['cat-28.jpg','Пусть ты мурлычешь от счастья чаще, чем проверяешь уведомления'],
+['cat-29.jpg','Желаю весь год жить с настроем: лапки вверх, заботы вниз, а счастье — рядом']
+];
+const colors=['linear-gradient(150deg,#f495b5,#bd6594)','linear-gradient(150deg,#8cbac8,#5b7da0)','linear-gradient(150deg,#f0ae72,#c96a5b)','linear-gradient(150deg,#b1a1df,#7866ad)','linear-gradient(150deg,#e7aab4,#ae718b)','linear-gradient(150deg,#9dc6a4,#5f927d)','linear-gradient(150deg,#edc276,#cb8759)','linear-gradient(150deg,#b98bc4,#805990)'];
+const intro='<article class="post intro"><div class="intro-text">Дорогая, прекрасная и замечательная Анечка, поздравляю тебя с днем рождения, и этот Попаграм специально для тебя</div></article>';
+document.querySelector('#feed').innerHTML=intro+posts.map((p,i)=>`<article class="post" style="--bg:${colors[(i*3+Math.floor(i/4))%colors.length]};--tilt:${i%2?'1.2deg':'-1.2deg'}"><div class="brand">🐾 Попаграм</div><div class="count">${String(i+1).padStart(2,'0')} / ${posts.length}</div><div class="post-inner"><div class="photo-frame"><img class="photo" src="images/${p[0]}" alt="Котик для Ани" ${i>1?'loading="lazy"':''}></div><section class="caption"><p>${p[1]}</p></section></div>${i<3?'<div class="swipe">СВАЙП ВВЕРХ · ЕЩЁ ПОЖЕЛАНИЕ</div>':''}</article>`).join('');
+</script></body></html>
+
